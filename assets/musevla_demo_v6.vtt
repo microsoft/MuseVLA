@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.170 --> 00:00:05.149
+MuseVLA. Adaptive multimodal sensing
+for robotic manipulation.
+
+00:00:05.150 --> 00:00:09.190
+Most vision-language-action models
+rely on RGB cameras.
+
+00:00:09.260 --> 00:00:13.330
+Vision alone can miss temperature, sound,
+and the contents of a box.
+
+00:00:13.330 --> 00:00:18.714
+For these tasks, we use a thermal camera,
+a microphone array, and millimeter-wave radar.
+
+00:00:19.150 --> 00:00:24.427
+Given an instruction, MuseVLA decides
+which sensor to use and what to inspect.
+
+00:00:24.450 --> 00:00:29.749
+It grounds sensor readings in the visual scene,
+and uses both views to predict actions.
+
+00:00:29.800 --> 00:00:32.667
+When vision is enough,
+it skips the extra sensor.
+
+00:00:33.120 --> 00:00:38.419
+To scale up training, we augment
+existing robot videos with synthetic sensor readings.
+
+00:00:38.560 --> 00:00:42.920
+This gives us 9,600 episodes
+with over a million frames.
+
+00:00:43.320 --> 00:00:47.849
+We first evaluate MuseVLA
+on three tasks seen during training.
+
+00:00:48.220 --> 00:00:54.563
+The robot picks up a cold drink, uncovers a ringing phone,
+and opens the box containing an object.
+
+00:01:03.350 --> 00:01:08.818
+Next, we test whether these sensing skills
+transfer to new tasks without additional training.
+
+00:01:09.420 --> 00:01:13.459
+The same sensors are now used
+with new objects and instructions.
+
+00:01:24.250 --> 00:01:31.297
+With synthetic pretraining, success on seen tasks
+rises from 76.4 to 80.6 percent.
+
+00:01:31.360 --> 00:01:37.383
+On unseen tasks, it rises
+from 27.1 to 66.7 percent.
+
+00:01:37.480 --> 00:01:40.644
+That’s a gain of 39.6 percentage points.

@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MuseVLA: Adaptive Multimodal Sensing for Robotic Manipulation</title>
+  <meta name="description" content="MuseVLA integrates thermal, acoustic, and mmWave radar sensors as on-demand tools for dexterous robotic manipulation, achieving 80.6% seen and 66.7% zero-shot unseen success rates.">
+  <meta property="og:title" content="MuseVLA: Adaptive Multimodal Sensing for Robotic Manipulation">
+  <meta property="og:description" content="An adaptive multimodal sensing VLA model that treats thermal, acoustic, and mmWave radar sensors as on-demand tools via grounded sensor images.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://microsoft.github.io/MuseVLA/">
+  <meta property="og:image" content="https://microsoft.github.io/MuseVLA/assets/overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f172a">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3b31f5e3e9">
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">MuseVLA</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#demo">Demo</a>
+        <a href="#inspector">Sensing</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#trajectories">Rollouts</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#bibtex">Citation</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-pill" href="https://arxiv.org/abs/2606.17598" target="_blank" rel="noopener">arXiv</a>
+        <a class="nav-pill nav-pill-dark" href="https://github.com/microsoft/MuseVLA" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container container-narrow">
+        <h1 class="hero-title">
+          <span class="title-accent">MuseVLA</span>: Adaptive Multimodal Sensing for Robotic Manipulation
+        </h1>
+
+        <div class="authors-block">
+          <p class="authors-list">
+            <a href="https://starrliu.github.io/" target="_blank" rel="noopener">Xingyuming Liu</a><sup>1,2,*</sup>,
+            <span>Ruichun Ma</span><sup>2,†</sup>,
+            <span>Heyu Guo</span><sup>3,*</sup>,
+            <span>Qixiu Li</span><sup>2,4,*</sup>,
+            <span>Qingwen Yang</span><sup>1,2,*</sup>,
+            <span>Lin Luo</span><sup>2</sup>,
+            <span>Shiqi Jiang</span><sup>2</sup>,
+            <span>Chenren Xu</span><sup>1</sup>,
+            <span>Jiaolong Yang</span><sup>2</sup>,
+            <span>Baining Guo</span><sup>2</sup>
+          </p>
+          <p class="affiliations">
+            <span><sup>1</sup>School of Computer Science, Peking University</span>
+            <span><sup>2</sup>Microsoft Research Asia</span>
+            <span><sup>3</sup>Princeton University</span>
+            <span><sup>4</sup>Tsinghua University</span>
+          </p>
+          <p class="author-notes">
+            <span><sup>*</sup>Work done during internship at Microsoft Research Asia</span>
+            <span><sup>†</sup>Corresponding author</span>
+          </p>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://arxiv.org/abs/2606.17598" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Paper (arXiv)
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/microsoft/MuseVLA" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            Code
+          </a>
+          <a class="btn btn-secondary" href="https://huggingface.co/microsoft/MuseVLA" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            Model
+          </a>
+          <a class="btn btn-secondary" href="https://huggingface.co/datasets/microsoft/MuseVLA-dataset" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            Dataset
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/microsoft/MuseVLA/blob/main/platform/base_platform.step" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            3D Mount (.STEP)
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Demo Video + Key Metrics Strip -->
+      <div class="container" id="demo">
+        <div class="video-stage">
+          <div class="video-bar">
+            <div class="video-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="video-label">MuseVLA · Method and Real-Robot Evaluation</span>
+            <button type="button" class="mini-btn" id="toggle-mute-btn" aria-controls="hero-video">Unmute Audio</button>
+          </div>
+          <div class="video-frame">
+            <video id="hero-video" autoplay loop muted playsinline controls poster="assets/musevla_demo_v6.webp" preload="metadata" aria-label="MuseVLA demonstration">
+              <source src="assets/musevla_demo_v6.mp4" type="video/mp4">
+              <track kind="captions" src="assets/musevla_demo_v6.vtt" srclang="en" label="English">
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-card">
+            <div class="metric-value">80.6%</div>
+            <div class="metric-label">Seen Tasks · Success</div>
+            <div class="metric-sub">+58.4% over RGB-only VLA</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">66.7%</div>
+            <div class="metric-label">Unseen Tasks · Zero-Shot Success</div>
+            <div class="metric-sub">+39.6% via synthetic pretraining</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">100%</div>
+            <div class="metric-label">Sensor Selection Acc.</div>
+            <div class="metric-sub">Across seen &amp; unseen tasks</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">O(1)</div>
+            <div class="metric-label">Constant Memory</div>
+            <div class="metric-sub">6.43 GB inference · 109 ms action</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abstract & Core Idea -->
+    <section class="section section-tinted" id="abstract">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <span class="section-eyebrow">Abstract</span>
+          <h2>Sensors as On-Demand Tools</h2>
+        </div>
+        <p class="lead-paragraph">
+          How can a robot tell which drink is cold or which towel hides a ringing phone? Most vision-language-action (VLA) models rely on RGB images, which cannot directly capture temperature or sound.
+        </p>
+        <p class="body-paragraph">
+          <strong>MuseVLA</strong> uses the instruction and RGB view to decide which sensor to use and which objects to inspect. It overlays sensor readings on those objects to create a <strong>grounded sensor image</strong>. We also synthesize training examples from existing RGB datasets. On a robot with a 12-degree-of-freedom hand, MuseVLA achieves <strong>80.6%</strong> success on seen tasks and <strong>66.7%</strong> on unseen tasks without additional training.
+        </p>
+
+        <figure class="figure-card figure-wide">
+          <img src="assets/overview.webp" alt="MuseVLA overview: adaptive sensor token and target description generation followed by physically-grounded manipulation across thermal, acoustic, and mmWave tasks" loading="lazy">
+          <figcaption>
+            <strong>Overview of MuseVLA.</strong> Given a natural-language task instruction and an RGB view, MuseVLA adaptively invokes the relevant sensor tool (<code>&lt;thermal&gt;</code>, <code>&lt;acoustic&gt;</code>, <code>&lt;mmWave&gt;</code>, or <code>&lt;none&gt;</code>), grounds the sensor heatmap on target objects, and executes physically-grounded dexterous manipulation.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Interactive Grounded Sensor Inspector -->
+    <section class="section" id="inspector">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <span class="section-eyebrow">Interactive Inspector</span>
+          <h2>Beyond RGB Vision</h2>
+          <p class="section-subtitle">
+            Explore how MuseVLA reveals physical properties invisible to RGB cameras. Select a task and drag the slider to compare RGB and grounded sensor images.
+          </p>
+        </div>
+
+        <div class="inspector-shell">
+          <div class="inspector-tabs" role="tablist" aria-label="Sensor modality examples">
+            <button class="inspector-tab is-active" role="tab" aria-selected="true" data-case="thermal" type="button">
+              <span class="tab-badge badge-thermal">&lt;thermal&gt;</span>
+              <span class="tab-title">Identifying a Cold Drink</span>
+            </button>
+            <button class="inspector-tab" role="tab" aria-selected="false" data-case="acoustic" type="button">
+              <span class="tab-badge badge-acoustic">&lt;acoustic&gt;</span>
+              <span class="tab-title">Locating a Ringing Phone</span>
+            </button>
+            <button class="inspector-tab" role="tab" aria-selected="false" data-case="mmwave" type="button">
+              <span class="tab-badge badge-mmwave">&lt;mmWave&gt;</span>
+              <span class="tab-title">Detecting Hidden Objects</span>
+            </button>
+          </div>
+
+          <div class="inspector-grid">
+            <!-- Before/After Slider -->
+            <div class="compare-stage" id="compare-stage">
+              <img class="compare-img compare-after" id="compare-sensor-img" src="assets/compare/thermal_sensor.webp?v=acab5f5263" alt="Grounded sensor image view">
+              <div class="compare-before-wrap" id="compare-before-wrap" style="clip-path: inset(0 50% 0 0);">
+                <img class="compare-img compare-before" id="compare-rgb-img" src="assets/compare/thermal_rgb.webp?v=bd5867fb2e" alt="Raw RGB camera view">
+              </div>
+              <div class="compare-divider" id="compare-divider" style="left: 50%;" aria-hidden="true">
+                <div class="compare-handle">
+                  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                  <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+              </div>
+              <span class="compare-pill compare-pill-left">RGB Input</span>
+              <span class="compare-pill compare-pill-right">Grounded Sensor Image</span>
+              <input type="range" min="0" max="100" value="50" class="compare-range" id="compare-range" aria-label="Compare RGB input and Grounded Sensor Image">
+            </div>
+
+            <!-- Structured Tool-Call Inspector Panel -->
+            <div class="toolcall-panel">
+              <div class="panel-step">
+                <div class="step-tag">Step 1 · Task Instruction</div>
+                <div class="instruction-quote" id="inspector-instruction">"Pick up the cold drink."</div>
+              </div>
+
+              <div class="panel-step">
+                <div class="step-tag">Step 2 · Adaptive Sensor Selection</div>
+                <div class="toolcall-code">
+                  <div class="code-line">
+                    <span class="code-key">sensor_token</span>
+                    <span class="code-val token-pill badge-thermal" id="inspector-token">&lt;thermal&gt;</span>
+                  </div>
+                  <div class="code-line">
+                    <span class="code-key">target_desc</span>
+                    <span class="code-val code-str" id="inspector-target">"bottles"</span>
+                  </div>
+                  <div class="code-line">
+                    <span class="code-key">colormap</span>
+                    <span class="code-val code-muted" id="inspector-cmap">inferno (0–60 °C)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-step">
+                <div class="step-tag">Step 3 · Sensor Grounding</div>
+                <p class="panel-desc" id="inspector-desc">
+                  The RGB view alone gives no clear indication of temperature. SAM3 segments the <code>"bottles"</code>, and the aligned thermal overlay shows the colder bottle in dark purple near the bottom of the image.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Method Section -->
+    <section class="section section-tinted" id="method">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <h2>MuseVLA Architecture and Data Synthesis</h2>
+          <p class="section-subtitle">
+            All sensors share one PaliGemma-2 vision-language model and one Diffusion Transformer (DiT) for action generation.
+          </p>
+        </div>
+
+        <figure class="figure-card">
+          <img src="assets/model-architecture.webp" alt="MuseVLA model architecture showing VLM sensor token prediction, SAM3 grounded sensor image construction, and DiT action expert" loading="lazy">
+          <figcaption>
+            MuseVLA predicts a sensor and target objects. SAM3 identifies the target regions for the sensor overlay. A shared SigLIP encoder processes both views, and the DiT uses them to generate hand actions.
+          </figcaption>
+        </figure>
+
+        <div class="two-col-cards">
+          <div class="method-card">
+            <div class="method-card-head">
+              <span class="step-num">01</span>
+              <h3>Grounded Sensor Images</h3>
+            </div>
+            <p>
+              MuseVLA overlays a calibrated heatmap on the target objects and preserves the RGB background.
+            </p>
+            <div class="method-fig">
+              <img src="assets/sensor-image.webp" alt="Grounded sensor image construction using SAM3 segmentation mask and sensor heatmap overlay" loading="lazy">
+            </div>
+          </div>
+
+          <div class="method-card">
+            <div class="method-card-head">
+              <span class="step-num">02</span>
+              <h3>Scalable Data Synthesis</h3>
+            </div>
+            <p>
+              We augment RGB datasets with synthetic sensor readings to create <strong>9.6K episodes</strong> spanning <strong>1.05M frames</strong> and over 1,000 objects.
+            </p>
+            <div class="method-fig">
+              <img src="assets/data-synthesis.webp" alt="Data synthesis pipeline converting RGB robotic manipulation datasets into multisensory training data" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quantitative Results -->
+    <section class="section" id="results">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <h2>Real-World Evaluation</h2>
+          <p class="section-subtitle">
+            We evaluate a single policy on seen tasks and test zero-shot generalization to new objects and task combinations.
+          </p>
+        </div>
+
+        <!-- Visual Bar Comparison: Seen & Zero-Shot -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3>Success Rate on Seen Tasks</h3>
+              <span class="chart-note">Real-world training data only · 72 trials per model</span>
+            </div>
+            <div class="bar-chart" id="chart-main"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3>Zero-Shot Success on Unseen Tasks</h3>
+              <span class="chart-note">Novel objects &amp; task combinations · 48 trials per model</span>
+            </div>
+            <div class="bar-chart" id="chart-unseen"></div>
+          </div>
+        </div>
+
+        <!-- Detailed Tables with Tabs -->
+        <div class="table-shell">
+          <div class="table-tabs" role="tablist" aria-label="Result tables">
+            <button class="table-tab is-active" data-table="main" type="button">Main Comparison</button>
+            <button class="table-tab" data-table="pretrain" type="button">Zero-Shot &amp; Pretraining</button>
+            <button class="table-tab" data-table="selection" type="button">Adaptive Selection</button>
+            <button class="table-tab" data-table="efficiency" type="button">Memory &amp; Latency Scaling</button>
+          </div>
+
+          <!-- Table 1: Main Results -->
+          <div class="table-panel is-active" data-table-panel="main">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th rowspan="2">Method</th>
+                    <th colspan="4" class="th-group">Per-Modality Success Rate</th>
+                    <th colspan="3" class="th-group">Per-Stage Breakdown</th>
+                    <th rowspan="2">p-value</th>
+                  </tr>
+                  <tr>
+                    <th>Thermal</th>
+                    <th>Acoustic</th>
+                    <th>mmWave</th>
+                    <th>Average</th>
+                    <th>Sensing</th>
+                    <th>Manipulation</th>
+                    <th>Score</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>&pi;<sub>0</sub>-RGB</td>
+                    <td>33.3%</td><td>25.0%</td><td>4.17%</td><td>20.8%</td><td>48.6%</td><td>43.1%</td><td>0.458</td><td>&lt;0.001</td>
+                  </tr>
+                  <tr>
+                    <td>&pi;<sub>0.5</sub>-RGB</td>
+                    <td>16.7%</td><td>33.3%</td><td>8.33%</td><td>19.4%</td><td>41.7%</td><td>33.3%</td><td>0.375</td><td>&lt;0.001</td>
+                  </tr>
+                  <tr>
+                    <td>&pi;<sub>0</sub>-Raw</td>
+                    <td>16.7%</td><td>41.7%</td><td>25.0%</td><td>27.8%</td><td>86.1%</td><td>27.8%</td><td>0.569</td><td>&lt;0.001</td>
+                  </tr>
+                  <tr>
+                    <td>&pi;<sub>0.5</sub>-Raw</td>
+                    <td>16.7%</td><td>33.3%</td><td>20.8%</td><td>23.6%</td><td>83.3%</td><td>29.2%</td><td>0.563</td><td>&lt;0.001</td>
+                  </tr>
+                  <tr class="row-divider">
+                    <td>MuseVLA-RGB</td>
+                    <td>12.5%</td><td>33.3%</td><td>20.8%</td><td>22.2%</td><td>41.7%</td><td>43.1%</td><td>0.424</td><td>&lt;0.001</td>
+                  </tr>
+                  <tr>
+                    <td>MuseVLA-Raw</td>
+                    <td>41.7%</td><td>25.0%</td><td>33.3%</td><td>33.3%</td><td>91.7%</td><td>33.3%</td><td>0.625</td><td>&lt;0.001</td>
+                  </tr>
+                  <tr>
+                    <td>MuseVLA-RawAdapt</td>
+                    <td>70.8%</td><td>41.7%</td><td>66.7%</td><td>59.7%</td><td>93.1%</td><td>59.7%</td><td>0.764</td><td>&lt;0.05</td>
+                  </tr>
+                  <tr>
+                    <td>MuseVLA-AllInput</td>
+                    <td>50.0%</td><td>54.2%</td><td>66.7%</td><td>56.9%</td><td>87.5%</td><td>63.9%</td><td>0.757</td><td>0.021</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td><strong>MuseVLA (Ours)</strong></td>
+                    <td><strong>83.3%</strong></td><td><strong>58.3%</strong></td><td><strong>87.5%</strong></td><td><strong>76.4%</strong></td><td><strong>95.8%</strong></td><td><strong>77.8%</strong></td><td><strong>0.868</strong></td><td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-caption">
+              Table 1: Real-world manipulation success rates (real-world data only; with synthetic pretraining MuseVLA reaches <strong>80.6%</strong>). Two-sided Fisher's exact <em>p</em>-values compare pooled end-to-end success against MuseVLA.
+            </p>
+          </div>
+
+          <!-- Table 2: Pretraining & Zero-Shot -->
+          <div class="table-panel" data-table-panel="pretrain">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th rowspan="2">Method</th>
+                    <th colspan="4" class="th-group">Seen Tasks (24 trials/mod)</th>
+                    <th colspan="4" class="th-group">Unseen Tasks (zero-shot, 16 trials/mod)</th>
+                    <th rowspan="2">p-value</th>
+                  </tr>
+                  <tr>
+                    <th>Thermal</th><th>Acoustic</th><th>mmWave</th><th>Average</th>
+                    <th>Thermal</th><th>Acoustic</th><th>mmWave</th><th>Average</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>MuseVLA-Raw</td>
+                    <td>41.7%</td><td>25.0%</td><td>33.3%</td><td>33.3%</td>
+                    <td>31.3%</td><td>25.0%</td><td>18.8%</td><td>25.0%</td><td>&lt;0.001</td>
+                  </tr>
+                  <tr>
+                    <td>MuseVLA w/o pretrain</td>
+                    <td>83.3%</td><td>58.3%</td><td><strong>87.5%</strong></td><td>76.4%</td>
+                    <td>25.0%</td><td>31.3%</td><td>25.0%</td><td>27.1%</td><td>&lt;0.001</td>
+                  </tr>
+                  <tr>
+                    <td>MuseVLA w/o synth. overlay</td>
+                    <td>79.2%</td><td>58.3%</td><td>83.3%</td><td>73.6%</td>
+                    <td>31.3%</td><td>43.8%</td><td>43.8%</td><td>39.6%</td><td>0.014</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td><strong>MuseVLA (pretrained)</strong></td>
+                    <td><strong>87.5%</strong></td><td><strong>70.8%</strong></td><td>83.3%</td><td><strong>80.6%</strong></td>
+                    <td><strong>75.0%</strong></td><td><strong>56.3%</strong></td><td><strong>68.8%</strong></td><td><strong>66.7%</strong></td><td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-caption">
+              Table 2: Impact of synthesized multisensory pretraining. Removing synthetic overlays while keeping the same 9.6K RGB trajectories drops unseen success from <strong>66.7%</strong> to <strong>39.6%</strong> (<em>p</em> = 0.014), confirming the gain comes from multisensory grounding rather than extra RGB trajectories alone.
+            </p>
+          </div>
+
+          <!-- Table 3: Sensor Selection -->
+          <div class="table-panel" data-table-panel="selection">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th rowspan="2">Method</th>
+                    <th colspan="2" class="th-group">Seen Tasks</th>
+                    <th colspan="2" class="th-group">Unseen Tasks</th>
+                    <th colspan="2" class="th-group">Implicit Instructions</th>
+                    <th colspan="2" class="th-group">Observation-Dependent</th>
+                  </tr>
+                  <tr>
+                    <th>Sensor</th><th>Target</th>
+                    <th>Sensor</th><th>Target</th>
+                    <th>Sensor</th><th>Target</th>
+                    <th>Sensor</th><th>Target</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>PaliGemma-2</td>
+                    <td>0.0%</td><td>13.0%</td><td>0.0%</td><td>9.5%</td>
+                    <td>0.0%</td><td>12.5%</td><td>0.0%</td><td>26.7%</td>
+                  </tr>
+                  <tr>
+                    <td>Keyword rules</td>
+                    <td>100.0%</td><td>—</td><td>91.5%</td><td>—</td>
+                    <td>7.0%</td><td>—</td><td>50.0%</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td>Text classifier</td>
+                    <td>91.5%</td><td>—</td><td>73.5%</td><td>—</td>
+                    <td>56.0%</td><td>—</td><td>50.0%</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td>RGB+text classifier</td>
+                    <td>91.5%</td><td>—</td><td>53.0%</td><td>—</td>
+                    <td>45.5%</td><td>—</td><td>71.7%</td><td>—</td>
+                  </tr>
+                  <tr class="row-divider">
+                    <td>MuseVLA w/o pretrain</td>
+                    <td>100.0%</td><td><strong>100.0%</strong></td><td>85.0%</td><td>40.5%</td>
+                    <td>—</td><td>—</td><td>—</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td>MuseVLA (pretrained)</td>
+                    <td><strong>100.0%</strong></td><td>93.5%</td><td><strong>100.0%</strong></td><td><strong>82.0%</strong></td>
+                    <td>66.5%</td><td>70.5%</td><td>55.8%</td><td>80.8%</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td><strong>MuseVLA (adapted)</strong></td>
+                    <td>—</td><td>—</td><td>—</td><td>—</td>
+                    <td><strong>91.5%</strong></td><td><strong>90.5%</strong></td><td><strong>89.2%</strong></td><td><strong>100.0%</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-caption">
+              Table 3: Adaptive sensor selection and target-description accuracy across explicit, unseen, implicit (e.g., <em>"Bring me the drink from the fridge"</em>), and observation-dependent requests (e.g., open vs. closed box).
+            </p>
+          </div>
+
+          <!-- Table 4: Efficiency Scaling -->
+          <div class="table-panel" data-table-panel="efficiency">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>Available Modalities</th>
+                    <th>Policy Input Views</th>
+                    <th>Inference Memory (A100, excl. weights)</th>
+                    <th>Training Peak (BS=8)</th>
+                    <th>Action Generation Latency (RTX 5090)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-highlight">
+                    <td><strong>MuseVLA (Adaptive)</strong></td>
+                    <td><strong>Any (1 → 8+)</strong></td>
+                    <td><strong>2 (Constant)</strong></td>
+                    <td><strong>6.43 ± 0.01 GB</strong></td>
+                    <td><strong>33.68 ± 0.07 GB</strong></td>
+                    <td><strong>109.1 ± 5.3 ms</strong></td>
+                  </tr>
+                  <tr>
+                    <td>AllInput</td><td>1</td><td>2</td><td>6.43 ± 0.01 GB</td><td>33.68 ± 0.06 GB</td><td>112.3 ± 4.7 ms</td>
+                  </tr>
+                  <tr>
+                    <td>AllInput</td><td>2</td><td>3</td><td>9.64 ± 0.03 GB</td><td>37.78 ± 0.10 GB</td><td>148.1 ± 4.6 ms</td>
+                  </tr>
+                  <tr>
+                    <td>AllInput</td><td>3</td><td>4</td><td>13.15 ± 0.01 GB</td><td>42.50 ± 0.10 GB</td><td>173.9 ± 3.6 ms</td>
+                  </tr>
+                  <tr>
+                    <td>AllInput</td><td>4</td><td>5</td><td>16.87 ± 0.01 GB</td><td>47.23 ± 0.10 GB</td><td>210.6 ± 4.5 ms</td>
+                  </tr>
+                  <tr>
+                    <td>AllInput</td><td>8</td><td>9</td><td>33.50 ± 0.02 GB</td><td>66.19 ± 0.10 GB</td><td>360.0 ± 4.1 ms</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-caption">
+              Table 4: Scaling with sensor count. Adaptive selection keeps a fixed 2-view policy input (RGB + selected sensor), reducing inference memory by <strong>51%</strong> at 3 modalities and action latency by <strong>69.7%</strong> at 8 modalities. With asynchronous selection caching, SAM3 overlay (54.1 ms) + action generation (109.1 ms) takes <strong>163.2 ms</strong> per step.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real-Robot Trajectory Gallery -->
+    <section class="section section-tinted" id="trajectories">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <span class="section-eyebrow">Real-Robot Rollouts</span>
+          <h2>Execution Trajectories</h2>
+          <p class="section-subtitle">
+            Each sequence shows the RGB view above and the grounded sensor image below. Select a sequence to enlarge it.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter robot trajectories">
+          <button class="filter-chip is-active" data-filter="seen" type="button">Seen Tasks (5)</button>
+          <button class="filter-chip" data-filter="unseen" type="button">Unseen Tasks (6)</button>
+        </div>
+
+        <div class="trajectory-list" id="trajectory-list">
+          <!-- Seen -->
+          <article class="traj-card" data-category="seen">
+            <div class="traj-meta">
+              <span class="tab-badge badge-thermal">&lt;thermal&gt;</span>
+              <h4>Place the hot drink in the basket</h4>
+              <span class="traj-tag">Seen · Thermal</span>
+            </div>
+            <img src="assets/trajectories/seen_pick_hot_drink.webp" alt="Trajectory: Pick up the hot drink" loading="lazy" class="zoomable">
+          </article>
+
+          <article class="traj-card" data-category="seen">
+            <div class="traj-meta">
+              <span class="tab-badge badge-thermal">&lt;thermal&gt;</span>
+              <h4>Place the cold drink in the basket</h4>
+              <span class="traj-tag">Seen · Thermal</span>
+            </div>
+            <img src="assets/trajectories/seen_pick_cold_drink.webp" alt="Trajectory: Pick up the cold drink" loading="lazy" class="zoomable">
+          </article>
+
+          <article class="traj-card" data-category="seen">
+            <div class="traj-meta">
+              <span class="tab-badge badge-acoustic">&lt;acoustic&gt;</span>
+              <h4>Pick up the towel covering the ringing phone</h4>
+              <span class="traj-tag">Seen · Acoustic</span>
+            </div>
+            <img src="assets/trajectories/seen_pick_towels.webp" alt="Trajectory: Pick up the towel covering the ringing phone" loading="lazy" class="zoomable">
+          </article>
+
+          <article class="traj-card" data-category="seen">
+            <div class="traj-meta">
+              <span class="tab-badge badge-acoustic">&lt;acoustic&gt;</span>
+              <h4>Pick up the clothes covering the ringing phone</h4>
+              <span class="traj-tag">Seen · Acoustic</span>
+            </div>
+            <img src="assets/trajectories/seen_pick_clothes.webp" alt="Trajectory: Pick up the clothes covering the ringing phone" loading="lazy" class="zoomable">
+          </article>
+
+          <article class="traj-card" data-category="seen">
+            <div class="traj-meta">
+              <span class="tab-badge badge-mmwave">&lt;mmWave&gt;</span>
+              <h4>Open the box containing an object</h4>
+              <span class="traj-tag">Seen · mmWave</span>
+            </div>
+            <img src="assets/trajectories/seen_open_box.webp" alt="Trajectory: Open the occupied box" loading="lazy" class="zoomable">
+          </article>
+
+          <!-- Unseen -->
+          <article class="traj-card is-hidden" data-category="unseen">
+            <div class="traj-meta">
+              <span class="tab-badge badge-thermal">&lt;thermal&gt;</span>
+              <h4>Pick up the cold plastic bag</h4>
+              <span class="traj-tag">Unseen · Thermal</span>
+            </div>
+            <img src="assets/trajectories/unseen_thermal_plastic_bag.webp" alt="Zero-shot trajectory: Pick up the cold plastic bag" loading="lazy" class="zoomable">
+          </article>
+
+          <article class="traj-card is-hidden" data-category="unseen">
+            <div class="traj-meta">
+              <span class="tab-badge badge-thermal">&lt;thermal&gt;</span>
+              <h4>Pick up the cold drink among unseen containers</h4>
+              <span class="traj-tag">Unseen · Thermal</span>
+            </div>
+            <img src="assets/trajectories/unseen_thermal_cold_drink.webp" alt="Zero-shot trajectory: Pick up the cold drink" loading="lazy" class="zoomable">
+          </article>
+
+          <article class="traj-card is-hidden" data-category="unseen">
+            <div class="traj-meta">
+              <span class="tab-badge badge-acoustic">&lt;acoustic&gt;</span>
+              <h4>Pick up the cloth bag with the ringing item inside</h4>
+              <span class="traj-tag">Unseen · Acoustic</span>
+            </div>
+            <img src="assets/trajectories/unseen_acoustic_cloth_bag.webp" alt="Zero-shot trajectory: Pick up the cloth bag with ringing item" loading="lazy" class="zoomable">
+          </article>
+
+          <article class="traj-card is-hidden" data-category="unseen">
+            <div class="traj-meta">
+              <span class="tab-badge badge-acoustic">&lt;acoustic&gt;</span>
+              <h4>Pick up the ringing plush toy</h4>
+              <span class="traj-tag">Unseen · Acoustic</span>
+            </div>
+            <img src="assets/trajectories/unseen_acoustic_plush_toy.webp" alt="Zero-shot trajectory: Pick up the ringing plush toy" loading="lazy" class="zoomable">
+          </article>
+
+          <article class="traj-card is-hidden" data-category="unseen">
+            <div class="traj-meta">
+              <span class="tab-badge badge-mmwave">&lt;mmWave&gt;</span>
+              <h4>Pick up the bag containing an object</h4>
+              <span class="traj-tag">Unseen · mmWave</span>
+            </div>
+            <img src="assets/trajectories/unseen_radar_cloth_bag.webp" alt="Zero-shot trajectory: Pick up the occupied cloth bag" loading="lazy" class="zoomable">
+          </article>
+
+          <article class="traj-card is-hidden" data-category="unseen">
+            <div class="traj-meta">
+              <span class="tab-badge badge-mmwave">&lt;mmWave&gt;</span>
+              <h4>Remove clothes hiding a metallic object</h4>
+              <span class="traj-tag">Unseen · mmWave</span>
+            </div>
+            <img src="assets/trajectories/unseen_radar_clothes.webp" alt="Zero-shot trajectory: Remove clothes hiding an object" loading="lazy" class="zoomable">
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware & Open-Source Ecosystem -->
+    <section class="section" id="hardware">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <h2>Hardware and Resources</h2>
+          <p class="section-subtitle">
+            We release the full codebase, pretrained checkpoints, multi-sensor robot dataset, and a 3D-printable mounting platform for reproducing MuseVLA.
+          </p>
+        </div>
+
+        <div class="hardware-grid">
+          <div class="hardware-fig-card">
+            <img src="assets/hardware-setup.webp" alt="MuseVLA tabletop robot arm with 12-DoF dexterous hand and co-mounted multi-sensor module" loading="lazy" class="zoomable">
+            <div class="fig-cap-mini">12-DoF Robotera XHand dexterous hand &amp; rigidly co-mounted multi-sensor head.</div>
+          </div>
+          <div class="hardware-fig-card">
+            <img src="assets/eval-task-objects.webp" alt="Seen and unseen evaluation objects across thermal, acoustic, and mmWave tasks" loading="lazy" class="zoomable">
+            <div class="fig-cap-mini">Evaluation objects spanning seen training objects and zero-shot unseen objects.</div>
+          </div>
+        </div>
+
+        <div class="bom-card">
+          <div class="bom-header">
+            <h3>Sensor Bill of Materials</h3>
+            <a class="btn btn-sm btn-secondary" href="https://github.com/microsoft/MuseVLA/blob/main/platform/base_platform.step" target="_blank" rel="noopener">
+              Download 3D Mount (base_platform.step)
+            </a>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table bom-table">
+              <thead>
+                <tr>
+                  <th>Modality</th>
+                  <th>Hardware Model</th>
+                  <th>Signal Representation</th>
+                  <th>Colormap / Units</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tab-badge badge-none">&lt;none&gt;</span> RGB-D</td>
+                  <td>Realsense D435i</td>
+                  <td>Primary visual observation (required for all tasks)</td>
+                  <td>Standard RGB</td>
+                </tr>
+                <tr>
+                  <td><span class="tab-badge badge-thermal">&lt;thermal&gt;</span> Thermal</td>
+                  <td>infiRay T2S+ (Dual IR)</td>
+                  <td>Direct 2D spatial temperature map</td>
+                  <td><code>inferno</code> (0–60 °C)</td>
+                </tr>
+                <tr>
+                  <td><span class="tab-badge badge-acoustic">&lt;acoustic&gt;</span> Acoustic</td>
+                  <td>Sipeed 6+1 Mic Array</td>
+                  <td>Digital beamforming azimuth-elevation sound power</td>
+                  <td><code>plasma</code> (dB)</td>
+                </tr>
+                <tr>
+                  <td><span class="tab-badge badge-mmwave">&lt;mmWave&gt;</span> mmWave Radar</td>
+                  <td>Calterah 4T4R 60 GHz Radar</td>
+                  <td>Digital beamforming azimuth-elevation reflection power</td>
+                  <td><code>viridis</code> (dB)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section class="section section-tinted" id="bibtex">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <h2>Citation</h2>
+        </div>
+
+        <div class="bibtex-box">
+          <button class="copy-btn" id="copy-bibtex-btn" type="button">Copy BibTeX</button>
+          <pre><code id="bibtex-code">@misc{liu2026musevlaadaptivemultimodalsensing,
+  title={MuseVLA: Adaptive Multimodal Sensing for Robotic Manipulation},
+  author={Xingyuming Liu and Ruichun Ma and Heyu Guo and Qixiu Li and Qingwen Yang and Lin Luo and Shiqi Jiang and Chenren Xu and Jiaolong Yang and Baining Guo},
+  year={2026},
+  eprint={2606.17598},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2606.17598},
+}</code></pre>
+        </div>
+
+        <p class="ack-line">
+          <strong>Acknowledgments:</strong> MuseVLA builds upon <a href="https://github.com/microsoft/VITRA" target="_blank" rel="noopener">VITRA</a>, <a href="https://github.com/facebookresearch/sam3" target="_blank" rel="noopener">SAM3</a>, and <a href="https://huggingface.co/google/paligemma2-3b-mix-224" target="_blank" rel="noopener">PaliGemma-2</a>. Code is released under the <a href="https://github.com/microsoft/MuseVLA/blob/main/LICENSE.txt" target="_blank" rel="noopener">MIT License</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 MuseVLA Authors</div>
+      <div class="footer-links">
+        <a href="https://arxiv.org/abs/2606.17598" target="_blank" rel="noopener">arXiv</a>
+        <a href="https://github.com/microsoft/MuseVLA" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://huggingface.co/microsoft/MuseVLA" target="_blank" rel="noopener">HuggingFace Model</a>
+        <a href="https://huggingface.co/datasets/microsoft/MuseVLA-dataset" target="_blank" rel="noopener">HuggingFace Dataset</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Zooming Figures/Trajectories -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Expanded figure view">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">×</button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+  </div>
+
+  <script src="script.js?v=7eb0c9d251"></script>
+</body>
+</html>
