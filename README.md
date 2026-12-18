@@ -1,4 +1,4 @@
-<h2 align="center">MuseVLA: Adaptive Multimodal Sensing for Robotic Manipulation</h2>
+<h1 align="center">MuseVLA: Adaptive Multimodal Sensing for Robotic Manipulation</h1>
 
 <p align="center">
   <a href="https://microsoft.github.io/MuseVLA/"><img src="https://img.shields.io/badge/Project-Page-0f62fe" alt="Project Page"></a>
@@ -15,7 +15,7 @@
 
 ## 🎬 Demo
 
-https://github.com/user-attachments/assets/fde9d97a-c046-4825-bc50-06b99714e7c0
+https://github.com/user-attachments/assets/6e2fff12-cc5c-4f47-990e-8c8e5877fc24
 
 ---
 
