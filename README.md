@@ -1,8 +1,4 @@
-<h1 align="center">MuseVLA</h1>
-
-<h3 align="center">Adaptive Multimodal Sensing<br>for Robotic Manipulation</h3>
-
-<p align="center"><strong>ICLR 2027</strong></p>
+<h2 align="center">MuseVLA: Adaptive Multimodal Sensing for Robotic Manipulation</h2>
 
 <p align="center">
   <a href="https://microsoft.github.io/MuseVLA/"><img src="https://img.shields.io/badge/Project-Page-0f62fe" alt="Project Page"></a>
@@ -16,10 +12,6 @@
 <p align="center">
   <img src="assets/overview.png" alt="MuseVLA Overview" width="90%">
 </p>
-
-## News
-
-🎉 MuseVLA has been accepted to ICLR 2027!
 
 ## 🎬 Demo
 
