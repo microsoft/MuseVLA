@@ -1,11 +1,14 @@
 <h1 align="center">MuseVLA</h1>
 
-<h3 align="center">An Adaptive Multimodal Sensing Vision-Language-Action Model<br>for Robotic Manipulation</h3>
+<h3 align="center">Adaptive Multimodal Sensing<br>for Robotic Manipulation</h3>
+
+<p align="center"><strong>ICLR 2027</strong></p>
 
 <p align="center">
+  <a href="https://microsoft.github.io/MuseVLA/"><img src="https://img.shields.io/badge/Project-Page-0f62fe" alt="Project Page"></a>
   <a href="https://arxiv.org/abs/2606.17598"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white" alt="arXiv"></a>
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License"></a>
-  <a href="https://github.com/MuseVLA/MuseVLA"><img src="https://img.shields.io/badge/GitHub-Code-black?logo=github" alt="GitHub"></a>
+  <a href="https://github.com/microsoft/MuseVLA"><img src="https://img.shields.io/badge/GitHub-Code-black?logo=github" alt="GitHub"></a>
   <a href="https://huggingface.co/microsoft/MuseVLA"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-yellow" alt="HuggingFace Model"></a>
   <a href="https://huggingface.co/datasets/microsoft/MuseVLA-dataset"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Dataset-yellow" alt="HuggingFace Dataset"></a>
 </p>
@@ -13,6 +16,10 @@
 <p align="center">
   <img src="assets/overview.png" alt="MuseVLA Overview" width="90%">
 </p>
+
+## News
+
+🎉 MuseVLA has been accepted to ICLR 2027!
 
 ## 🎬 Demo
 
@@ -50,7 +57,7 @@ MuseVLA achieves **80.6%** success rate on average across thermal-, audio-, and 
 
 ```bash
 # Clone the repository
-git clone https://github.com/MuseVLA/MuseVLA.git --recursive
+git clone https://github.com/microsoft/MuseVLA.git --recursive
 cd MuseVLA
 
 # Create environment
@@ -290,7 +297,7 @@ python scripts/train.py \
 
 ```bibtex
 @misc{liu2026musevlaadaptivemultimodalsensing,
-  title={MuseVLA: An Adaptive Multimodal Sensing Vision-Language-Action Model for Robotic Manipulation},
+  title={MuseVLA: Adaptive Multimodal Sensing for Robotic Manipulation},
   author={Xingyuming Liu and Ruichun Ma and Heyu Guo and Qixiu Li and Qingwen Yang and Lin Luo and Shiqi Jiang and Chenren Xu and Jiaolong Yang and Baining Guo},
   year={2026},
   eprint={2606.17598},
